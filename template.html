@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome Quant · 本地索引</title>
+<style>
+  :root{
+    --paper:#f5f3ee; --card:#fffdf8; --ink:#1a1815; --muted:#6d675d;
+    --line:#e3ded3; --accent:#0d5459; --accent-soft:#e4eeed; --warm:#b0491a;
+    --chip:#efebe2; --shadow:0 1px 2px rgba(26,24,21,.05), 0 8px 24px -18px rgba(26,24,21,.35);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#131211; --card:#1c1a18; --ink:#eee9df; --muted:#a29a8d;
+      --line:#2c2925; --accent:#7fc8cd; --accent-soft:#20302f; --warm:#e0915f;
+      --chip:#262320; --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -20px rgba(0,0,0,.9);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    font-size:14.5px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{display:grid; grid-template-columns:308px minmax(0,1fr); gap:0; min-height:100vh}
+
+  /* ---------- sidebar ---------- */
+  aside{
+    border-right:1px solid var(--line); background:var(--card);
+    position:sticky; top:0; height:100vh; overflow-y:auto; padding:22px 18px 40px;
+  }
+  .brand{display:flex; align-items:baseline; gap:8px; margin:0 0 4px}
+  .brand h1{font-family:var(--serif); font-size:21px; margin:0; letter-spacing:.2px}
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--warm);display:inline-block}
+  .sub{color:var(--muted); font-size:12px; margin:0 0 18px}
+  .sub a{color:var(--accent); text-decoration:none; border-bottom:1px dotted currentColor}
+  .field{position:relative; margin-bottom:14px}
+  .field input{
+    width:100%; padding:9px 32px 9px 11px; border:1px solid var(--line); border-radius:8px;
+    background:var(--paper); color:var(--ink); font-size:13.5px; font-family:var(--sans);
+    outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  .field input:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+  .field .kbd{
+    position:absolute; right:8px; top:50%; transform:translateY(-50%);
+    font-family:var(--mono); font-size:10.5px; color:var(--muted);
+    border:1px solid var(--line); border-radius:4px; padding:1px 5px; background:var(--card);
+  }
+  .field input:focus + .kbd{opacity:0}
+
+  .group{margin:18px 0 0}
+  .group > h2{
+    font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted);
+    margin:0 0 8px; font-weight:600; display:flex; justify-content:space-between; align-items:center;
+  }
+  .reset{
+    font-size:11px; color:var(--accent); background:none; border:none; cursor:pointer;
+    font-family:var(--sans); padding:0; letter-spacing:0; text-transform:none;
+  }
+  .reset:hover{text-decoration:underline}
+
+  .checks{display:grid; gap:7px; font-size:13px}
+  .checks label{display:flex; gap:8px; align-items:center; cursor:pointer; color:var(--ink)}
+  .checks input{accent-color:var(--accent); width:14px; height:14px; margin:0}
+
+  .seclist{display:flex; flex-direction:column; gap:1px}
+  .secbtn{
+    display:flex; justify-content:space-between; gap:10px; align-items:center;
+    padding:5px 8px; border:none; background:none; border-radius:6px; cursor:pointer;
+    font-size:12.8px; color:var(--ink); text-align:left; font-family:var(--sans); line-height:1.35;
+  }
+  .secbtn:hover{background:var(--paper)}
+  .secbtn .c{font-family:var(--mono); font-size:11px; color:var(--muted); flex:none}
+  .secbtn[aria-pressed="true"]{background:var(--accent); color:#fff}
+  .secbtn[aria-pressed="true"] .c{color:rgba(255,255,255,.75)}
+  @media (prefers-color-scheme: dark){ .secbtn[aria-pressed="true"]{color:#0b1a1b} }
+
+  .tagcloud{display:flex; flex-wrap:wrap; gap:5px}
+  .chip{
+    font-family:var(--mono); font-size:11px; padding:3px 7px; border-radius:5px;
+    background:var(--chip); color:var(--ink); border:1px solid transparent; cursor:pointer;
+    display:inline-flex; gap:4px; align-items:center; line-height:1.4;
+  }
+  .chip .c{color:var(--muted); font-size:10px}
+  .chip:hover{border-color:var(--accent)}
+  .chip[aria-pressed="true"]{background:var(--accent); color:#fff}
+  .chip[aria-pressed="true"] .c{color:rgba(255,255,255,.7)}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#0b1a1b} }
+  .more{background:none;border:none;padding:6px 0 0;color:var(--accent);cursor:pointer;font-size:11.5px;font-family:var(--sans)}
+  .stamp{margin:18px 0 4px; font-family:var(--mono); font-size:10px; color:var(--muted); opacity:.65; line-height:1.6}
+
+  /* ---------- main ---------- */
+  main{padding:0 0 80px; min-width:0}
+  .toolbar{
+    position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    padding:12px 28px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .count{font-family:var(--mono); font-size:12px; color:var(--muted)}
+  .count b{color:var(--ink); font-size:13px}
+  .spacer{flex:1}
+  .toolbar select, .toolbar button{
+    font-family:var(--sans); font-size:12.5px; color:var(--ink); background:var(--card);
+    border:1px solid var(--line); border-radius:7px; padding:6px 9px; cursor:pointer;
+  }
+  .toolbar select:hover, .toolbar button:hover{border-color:var(--accent)}
+  .activefilters{display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:10px 28px 0}
+  .activefilters:empty{display:none}
+  .pill{
+    font-size:11.5px; background:var(--accent-soft); color:var(--accent); border:1px solid transparent;
+    border-radius:20px; padding:2px 9px; display:inline-flex; gap:6px; align-items:center; cursor:pointer;
+  }
+  .pill span{opacity:.65; font-family:var(--mono)}
+
+  .list{padding:6px 28px 0}
+  h2.sec{
+    font-family:var(--serif); font-size:15.5px; margin:26px 0 10px; display:flex; align-items:baseline; gap:9px;
+    padding-bottom:6px; border-bottom:1px solid var(--line);
+  }
+  h2.sec .n{font-family:var(--mono); font-size:11px; color:var(--muted); font-weight:400}
+
+  .item{
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:10px 13px; margin:0 0 6px; cursor:pointer; transition:border-color .13s, box-shadow .13s, transform .13s;
+  }
+  .item:hover{border-color:var(--warm); border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow:var(--shadow)}
+  .item .top{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+  .item .name{font-weight:650; font-size:14.5px; letter-spacing:.1px}
+  .item .name a{text-decoration:none}
+  .item .name a:hover{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+  .item .ord{font-family:var(--mono); font-size:10px; color:var(--muted); opacity:.7; margin-left:auto}
+  .item .tags{display:flex; gap:4px; flex-wrap:wrap}
+  .item .tags .chip{font-size:10.5px; padding:2px 6px; background:var(--paper)}
+  .item .desc{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.5;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .item.open .desc{-webkit-line-clamp:unset; display:block}
+  .item .foot{display:flex; align-items:center; gap:12px; margin-top:6px; font-size:11.5px; color:var(--muted)}
+  .item .foot .dom{font-family:var(--mono); font-size:10.5px; opacity:.85}
+  .item .foot a{color:var(--accent); text-decoration:none}
+  .item .foot a:hover{text-decoration:underline}
+  .item .foot .meta{margin-left:auto; display:flex; gap:10px; align-items:center; font-family:var(--mono); font-size:10.5px; white-space:nowrap}
+  .item .foot .upd{color:var(--muted); opacity:.75}
+  .item .foot .upd::before{content:"改动 "; font-family:var(--sans); font-size:10px}
+  .item .foot .secref{color:var(--muted); opacity:.7; font-size:10.5px; max-width:22ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .item .expand{background:none; border:none; padding:0; color:var(--accent); cursor:pointer; font-size:11.5px; font-family:var(--sans); display:none}
+  .item .expand.show{display:inline}
+  .item .nested{color:var(--warm); font-size:11px; margin-right:2px}
+  mark{background:color-mix(in srgb, var(--warm) 30%, transparent); color:inherit; border-radius:2px; padding:0 1px}
+  .empty{padding:60px 28px; color:var(--muted); text-align:center; font-size:13px}
+  .empty b{display:block; font-family:var(--serif); font-size:18px; color:var(--ink); margin-bottom:6px}
+  .toast{
+    position:fixed; bottom:22px; left:50%; transform:translate(-50%, 16px); opacity:0;
+    background:var(--ink); color:var(--paper); font-size:12.5px; padding:8px 14px; border-radius:8px;
+    transition:opacity .2s, transform .2s; pointer-events:none; z-index:50;
+  }
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr}
+    aside{position:static; height:auto; border-right:none; border-bottom:1px solid var(--line)}
+    .toolbar{padding:10px 16px; position:static; backdrop-filter:none; background:var(--paper)}
+    .list{padding:6px 16px 0}
+    .activefilters{padding:8px 16px 0}
+    .item .ord{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="brand"><span class="dot"></span><h1>Awesome Quant</h1></div>
+    <p class="sub" id="summary">加载中…</p>
+
+    <div class="field">
+      <input id="q" type="search" placeholder="搜索名称、描述、标签…" autocomplete="off" spellcheck="false">
+      <span class="kbd">/</span>
+    </div>
+
+    <div class="group">
+      <h2>筛选 <button class="reset" id="clear">清空</button></h2>
+      <div class="checks">
+        <label><input type="checkbox" id="onlygh"> 仅含 GitHub 仓库</label>
+        <label><input type="checkbox" id="hidesvc"> 隐藏商业服务与归档项目</label>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>分区 <span id="secmeta"></span></h2>
+      <div class="seclist" id="seclist"></div>
+    </div>
+
+    <div class="group">
+      <h2>标签 / 语言 <span id="tagmeta"></span></h2>
+      <div class="tagcloud" id="taglist"></div>
+      <button class="more" id="tagmore">显示全部标签</button>
+    </div>
+
+    <p class="stamp" id="stamp"></p>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <span class="count" id="count">—</span>
+      <span class="spacer"></span>
+      <select id="sort" title="排序方式">
+        <option value="list">上游列表顺序</option>
+        <option value="updated">最近改动（git blame）</option>
+        <option value="name">名称 A–Z</option>
+        <option value="section">按分区</option>
+        <option value="stars">按 star 数（需先运行 enrich_github.py）</option>
+      </select>
+      <button id="copylink" title="复制当前筛选的链接">复制视图链接</button>
+    </div>
+    <div class="activefilters" id="pills"></div>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = __DATA__;
+const E = DATA.entries, S = DATA.stats;
+const SERVICE = new Set(["Commercial & Proprietary Services", "Historical & Archived Projects"]);
+const SECTION_ORDER = Object.keys(S.sections);
+
+const state = { q:"", sections:new Set(), tags:new Set(), onlygh:false, hidesvc:false, sort:"list", showAllTags:false };
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rxEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function hl(text, query){
+  const safe = esc(text);
+  const toks = query.trim().split(/\s+/).filter(t => t.length > 1);
+  if (!toks.length) return safe;
+  const rx = new RegExp("(" + toks.map(t => rxEsc(esc(t))).join("|") + ")", "gi");
+  return safe.replace(rx, m => "<mark>" + m + "</mark>");
+}
+
+// precomputed lowercase haystack
+for (const e of E){
+  e._hay = (e.name + " " + e.desc + " " + e.tags.join(" ") + " " + e.domain + " " + (e.github || "")).toLowerCase();
+  e._pos = 0;
+}
+(function computePositions(){
+  const c = {};
+  for (const e of E){
+    c[e.section] = (c[e.section] || 0) + 1;
+    e._pos = c[e.section];
+  }
+})();
+
+/* ---------- filtering ---------- */
+function passes(e){
+  if (state.onlygh && !e.github) return false;
+  if (state.hidesvc && SERVICE.has(e.section)) return false;
+  if (state.sections.size && !state.sections.has(e.section)) return false;
+  if (state.tags.size && !e.tags.some(t => state.tags.has(t))) return false;
+  if (state.q){
+    const toks = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    for (const t of toks) if (!e._hay.includes(t)) return false;
+  }
+  return true;
+}
+
+function sorted(rows){
+  const r = rows.slice();
+  switch (state.sort){
+    case "name": r.sort((a,b) => a.name.localeCompare(b.name, "en")); break;
+    case "section": r.sort((a,b) => a.section.localeCompare(b.section) || a.i - b.i); break;
+    case "stars":
+      r.sort((a,b) => (b.stars ?? -1) - (a.stars ?? -1) || a.i - b.i); break;
+    case "updated":
+      r.sort((a,b) => (b.updated || "").localeCompare(a.updated || "") || a.i - b.i); break;
+    default: r.sort((a,b) => a.i - b.i);
+  }
+  return r;
+}
+
+/* ---------- rendering ---------- */
+const listEl = document.getElementById("list");
+const countEl = document.getElementById("count");
+
+function itemHTML(e){
+  const tags = e.tags.map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}</button>`).join("");
+  const long = e.desc.length > 150;
+  const gh = e.github ? `<a href="https://github.com/${esc(e.github)}" target="_blank" rel="noopener">${esc(e.github)}</a>` : "";
+  const stars = (e.stars != null) ? `<span title="GitHub stars">★ ${e.stars.toLocaleString()}</span>` : "";
+  const pushed = e.pushed ? `<span>${esc(e.pushed.slice(0,10))}</span>` : "";
+  const parent = e.nested && e.parent ? `<span class="nested" title="上游列表中作为 ${esc(e.parent)} 的子条目">↳ ${esc(e.parent)}</span>` : "";
+  const ungrouped = state.sort !== "list" && state.sort !== "section";
+  const upd = e.updated ? `<span class="upd" title="README 中该行最后改动：${esc(e.updated)}${e.by ? " · " + esc(e.by) : ""}">${esc(e.updated)}</span>` : "";
+  const secref = ungrouped ? `<span class="secref">${esc(e.section)}</span>` : "";
+  return `<article class="item" data-url="${esc(e.url)}">
+    <div class="top">
+      <span class="name">${parent}<a href="${esc(e.url)}" target="_blank" rel="noopener">${hl(e.name, state.q)}</a></span>
+      <span class="tags">${tags}</span>
+      <span class="ord" title="在上游分区内的位置">#${e._pos}</span>
+    </div>
+    <p class="desc">${hl(e.desc, state.q)}</p>
+    <div class="foot">
+      <span class="dom">${esc(e.domain)}</span>
+      ${gh}
+      ${secref}
+      ${long ? '<button class="expand show">展开</button>' : ""}
+      <span class="meta">${upd}${stars}${pushed}</span>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const rows = sorted(E.filter(passes));
+  countEl.innerHTML = `<b>${rows.length}</b> / ${E.length} 条`;
+  if (!rows.length){
+    listEl.innerHTML = `<div class="empty"><b>没有匹配的条目</b>试试更短的关键词，或点左侧「清空」。</div>`;
+    renderPills(); return;
+  }
+  let html = "";
+  if (state.sort === "list" || state.sort === "section"){
+    let cur = null;
+    for (const e of rows){
+      if (e.section !== cur){
+        cur = e.section;
+        const n = rows.filter(x => x.section === cur).length;
+        html += `<h2 class="sec">${esc(cur)} <span class="n">${n}</span></h2>`;
+      }
+      html += itemHTML(e);
+    }
+  } else {
+    for (const e of rows) html += itemHTML(e);
+  }
+  listEl.innerHTML = html;
+  renderPills();
+}
+
+function renderPills(){
+  const p = document.getElementById("pills");
+  const bits = [];
+  for (const s of state.sections) bits.push(`<button class="pill" data-k="sec" data-v="${esc(s)}">${esc(s)} <span>×</span></button>`);
+  for (const t of state.tags) bits.push(`<button class="pill" data-k="tag" data-v="${esc(t)}">${esc(t)} <span>×</span></button>`);
+  if (state.q) bits.push(`<button class="pill" data-k="q" data-v="">“${esc(state.q)}” <span>×</span></button>`);
+  p.innerHTML = bits.join("");
+}
+
+/* ---------- sidebar build ---------- */
+function buildSidebar(){
+  document.getElementById("summary").innerHTML =
+    `${S.total} 个条目 · ${Object.keys(S.sections).length} 个分区 · ${Object.keys(S.tags).length} 种标签<br>` +
+    `${S.with_github} 个带 GitHub 仓库 · 近 90 天改动 <b>${S.fresh90 ?? "—"}</b> 条<br>` +
+    `上游最后改动 ${S.latest || "—"} · <a href="${DATA.source}" target="_blank" rel="noopener">README</a>`;
+  if (DATA.built)
+    document.getElementById("stamp").textContent =
+      `本地索引 · 构建于 ${DATA.built}${S.enriched ? " · 含 star 数据" : ""}`;
+
+  const sl = document.getElementById("seclist");
+  sl.innerHTML = SECTION_ORDER.map(s =>
+    `<button class="secbtn" data-sec="${esc(s)}" aria-pressed="${state.sections.has(s)}">
+       <span>${esc(s)}</span><span class="c">${S.sections[s]}</span>
+     </button>`).join("");
+
+  renderTags();
+}
+
+function renderTags(){
+  const entries = Object.entries(S.tags);
+  const shown = state.showAllTags ? entries : entries.slice(0, 22);
+  document.getElementById("taglist").innerHTML = shown.map(([t, c]) =>
+    `<button class="chip" data-tag="${esc(t)}" aria-pressed="${state.tags.has(t)}">${esc(t)}<span class="c">${c}</span></button>`
+  ).join("");
+  document.getElementById("tagmore").textContent = state.showAllTags ? "只看常用标签" : `显示全部 ${entries.length} 个标签`;
+  document.getElementById("tagmeta").textContent = `${entries.length}`;
+}
+
+/* ---------- hash state ---------- */
+function syncHash(){
+  const p = new URLSearchParams();
+  if (state.q) p.set("q", state.q);
+  if (state.sections.size) p.set("s", [...state.sections].join("|"));
+  if (state.tags.size) p.set("t", [...state.tags].join("|"));
+  if (state.onlygh) p.set("gh", "1");
+  if (state.hidesvc) p.set("hs", "1");
+  if (state.sort !== "list") p.set("sort", state.sort);
+  const h = p.toString();
+  try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (_) {}
+}
+
+function loadHash(){
+  const p = new URLSearchParams(location.hash.replace(/^#/, ""));
+  state.q = p.get("q") || "";
+  state.sections = new Set((p.get("s") || "").split("|").filter(Boolean));
+  state.tags = new Set((p.get("t") || "").split("|").filter(Boolean));
+  state.onlygh = p.get("gh") === "1";
+  state.hidesvc = p.get("hs") === "1";
+  state.sort = p.get("sort") || "list";
+
+  document.getElementById("q").value = state.q;
+  document.getElementById("onlygh").checked = state.onlygh;
+  document.getElementById("hidesvc").checked = state.hidesvc;
+  document.getElementById("sort").value = state.sort;
+}
+
+/* ---------- events ---------- */
+let t = 0;
+document.getElementById("q").addEventListener("input", ev => {
+  clearTimeout(t);
+  const v = ev.target.value;
+  t = setTimeout(() => { state.q = v; render(); syncHash(); }, 110);
+});
+
+document.getElementById("seclist").addEventListener("click", ev => {
+  const b = ev.target.closest(".secbtn"); if (!b) return;
+  const s = b.dataset.sec;
+  state.sections.has(s) ? state.sections.delete(s) : state.sections.add(s);
+  b.setAttribute("aria-pressed", state.sections.has(s));
+  render(); syncHash();
+});
+
+document.addEventListener("click", ev => {
+  const chip = ev.target.closest("[data-tag]");
+  if (chip){
+    const tag = chip.dataset.tag;
+    state.tags.has(tag) ? state.tags.delete(tag) : state.tags.add(tag);
+    document.querySelectorAll(`.chip[data-tag="${CSS.escape(tag)}"]`).forEach(c => {
+      c.setAttribute("aria-pressed", state.tags.has(tag));
+    });
+    render(); syncHash();
+    return;
+  }
+  const pill = ev.target.closest(".pill");
+  if (pill){
+    const k = pill.dataset.k, v = pill.dataset.v;
+    if (k === "sec") state.sections.delete(v);
+    if (k === "tag") state.tags.delete(v);
+    if (k === "q"){ state.q = ""; document.getElementById("q").value = ""; }
+    render(); syncHash();
+    return;
+  }
+  const exp = ev.target.closest(".expand");
+  if (exp){
+    const art = exp.closest(".item");
+    art.classList.toggle("open");
+    exp.textContent = art.classList.contains("open") ? "收起" : "展开";
+    return;
+  }
+  if (ev.target.closest("#tagmore")){
+    state.showAllTags = !state.showAllTags; renderTags(); return;
+  }
+  const item = ev.target.closest(".item");
+  if (item && !ev.target.closest("a") && !ev.target.closest("button")){
+    window.open(item.dataset.url, "_blank", "noopener");
+  }
+});
+
+document.getElementById("onlygh").addEventListener("change", ev => { state.onlygh = ev.target.checked; render(); syncHash(); });
+document.getElementById("hidesvc").addEventListener("change", ev => { state.hidesvc = ev.target.checked; render(); syncHash(); });
+document.getElementById("sort").addEventListener("change", ev => { state.sort = ev.target.value; render(); syncHash(); });
+
+document.getElementById("clear").addEventListener("click", () => {
+  state.q = ""; state.sections.clear(); state.tags.clear(); state.onlygh = false; state.hidesvc = false;
+  document.getElementById("q").value = "";
+  document.getElementById("onlygh").checked = false;
+  document.getElementById("hidesvc").checked = false;
+  document.querySelectorAll(".secbtn").forEach(b => b.setAttribute("aria-pressed", "false"));
+  renderTags(); render(); syncHash();
+});
+
+document.getElementById("copylink").addEventListener("click", async () => {
+  const toast = document.getElementById("toast");
+  try {
+    await navigator.clipboard.writeText(location.href);
+    toast.textContent = "已复制当前筛选链接";
+  } catch (_) {
+    toast.textContent = "浏览器拒绝剪贴板访问，请手动复制地址栏";
+  }
+  toast.classList.add("on");
+  setTimeout(() => toast.classList.remove("on"), 1600);
+});
+
+document.addEventListener("keydown", ev => {
+  const q = document.getElementById("q");
+  if (ev.key === "/" && document.activeElement !== q){ ev.preventDefault(); q.focus(); q.select(); }
+  if (ev.key === "Escape" && document.activeElement === q){ q.value = ""; state.q = ""; render(); syncHash(); q.blur(); }
+});
+
+/* ---------- boot ---------- */
+loadHash();
+buildSidebar();
+if (!S.enriched) document.querySelector('#sort option[value="stars"]').disabled = true;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# upstream clone (refresh.sh re-creates it)
+upstream/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# os / editor
+.DS_Store
+Thumbs.db
